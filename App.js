@@ -1,20 +1,38 @@
+import React, { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { AudioProvider } from './src/context/AudioContext';
+import HomeScreen from './src/screens/HomeScreen';
+import MiniPlayer from './src/components/MiniPlayer';
+import FullPlayerModal from './src/components/FullPlayerModal';
+
+function MainApp() {
+  const [isFullPlayerVisible, setIsFullPlayerVisible] = useState(false);
+
+  return (
+    <View style={styles.container}>
+      <StatusBar style="light" backgroundColor="#0F172A" />
+      <HomeScreen onOpenFullPlayer={() => setIsFullPlayerVisible(true)} />
+      <MiniPlayer onOpenFullPlayer={() => setIsFullPlayerVisible(true)} />
+      <FullPlayerModal
+        visible={isFullPlayerVisible}
+        onClose={() => setIsFullPlayerVisible(false)}
+      />
+    </View>
+  );
+}
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <AudioProvider>
+      <MainApp />
+    </AudioProvider>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: '#0F172A',
   },
 });
